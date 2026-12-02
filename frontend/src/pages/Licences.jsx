@@ -38,7 +38,7 @@ export default function Licences() {
       <section className="card">
         <div className="table-wrap"><table>
           <thead><tr><th>Unit</th><th>Status</th><th>Licence no.</th><th>Expiry</th><th>Licence packet</th><th>Unit email</th></tr></thead>
-          <tbody>{rows.map(r => (
+          <tbody>{!rows.length && <tr><td colSpan={6} className="muted" style={{ textAlign: 'center', padding: 28 }}>No licences yet. Each property gets one when it is added.</td></tr>}{rows.map(r => (
             <tr key={r.property} className="click" tabIndex={0} onClick={() => nav(`/properties/${r.property}`)} onKeyDown={e => e.key === 'Enter' && nav(`/properties/${r.property}`)}>
               <td><b className="mono sm">{r.nickname}</b><div className="muted sm">{r.address}</div></td>
               <td><span className={`pill ${STATUS[r.status]}`}>{r.status_label}</span></td>

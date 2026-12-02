@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, fmtDate, money } from '../api'
-import { CountUp, ErrorBox, Icon, Kpi, Loading, PhotoPlaceholder, Pill, Ring, STATE, UserCtx, useToast } from '../components/ui'
+import { CountUp, EmptyStart, ErrorBox, Icon, Kpi, Loading, PhotoPlaceholder, Pill, Ring, STATE, UserCtx, useToast } from '../components/ui'
 
 const ATT = { blocked: ['ic-bad', 'alert'], licence: ['ic-warn', 'shield'], waiting: ['ic-warn', 'clock'] }
 const VISIT_ICON = { inspection: 'checkc', setup_day: 'home', photo_shoot: 'sparkle', delivery: 'truck', repair: 'key', other: 'cal' }
@@ -51,7 +51,7 @@ export default function Dashboard() {
       <section className="hero2">
         <div>
           <div className="eyebrow"><span className="live-dot" />{today} · agents online</div>
-          <h1>{greet}{first ? `, ${first}` : ''}. <em>{k.onboarding} homes</em> on their way to live.</h1>
+          <h1>{greet}{first ? `, ${first}` : ''}. {d.properties.length ? <><em>{k.onboarding} {k.onboarding === 1 ? 'home' : 'homes'}</em> on their way to live.</> : <>Ready for <em>your first home</em>.</>}</h1>
           <p>{d.attention.length ? `${d.attention.length} thing${d.attention.length === 1 ? '' : 's'} need${d.attention.length === 1 ? 's' : ''} your attention today.` : 'Nothing needs your attention today.'} Agents prepare the work; you approve what goes out.</p>
           <div className="actions">
             {firstBlocked && <button className="btn primary" type="button" onClick={() => nav(`/properties/${firstBlocked.property}`)}><Icon name="alert" small />Review blocked property</button>}
@@ -77,6 +77,7 @@ export default function Dashboard() {
       <section>
         <div className="row" style={{ marginBottom: 14 }}><h2 style={{ fontSize: 17 }}>Portfolio</h2><span className="muted sm">{d.properties.length} properties</span><span className="spacer" />
           <button className="btn ghost small" type="button" onClick={() => nav('/properties')}>View all →</button></div>
+        {!d.properties.length && <EmptyStart title="Your portfolio is empty" text="Add a property to start onboarding. Progress, blockers and spend will show up here." />}
         <div className="portfolio stagger">
           {d.properties.map(p => (
             <button key={p.id} type="button" className="pcard" onClick={() => nav(`/properties/${p.id}`)}>

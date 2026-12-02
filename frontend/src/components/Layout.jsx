@@ -25,6 +25,11 @@ export default function Layout({ user, onLogout }) {
       .then(([d, e]) => setCounts({ onboarding: d.kpis.onboarding, alerts: d.attention.length, drafts: e.length })).catch(() => {})
   }, [loc.pathname, loc.key])
   useEffect(() => { api.integrations().then(setInteg).catch(() => {}) }, [])
+  useEffect(() => {
+    const open = () => setNewOpen(true)
+    window.addEventListener('open-new-property', open)
+    return () => window.removeEventListener('open-new-property', open)
+  }, [])
 
   useEffect(() => {
     const onKey = (e) => {

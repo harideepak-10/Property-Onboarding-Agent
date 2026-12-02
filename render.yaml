@@ -29,7 +29,7 @@ services:
       - key: SERVE_MEDIA
         value: "true"
       - key: SEED_DEMO
-        value: "true"     # loads the 5 demo properties on start; set to false for real client data
+        value: "false"    # true loads the 5 demo properties on start (demos only)
       - key: DEMO_PASSWORD
         generateValue: true   # password for the "ops" login; see it under Environment in the dashboard
       - key: PRICE_CHECKER

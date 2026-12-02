@@ -149,6 +149,7 @@ python manage.py test tests
 | `python manage.py import_master_list path\to\list.csv` | Import the client's master list (exported from their Google Sheet). |
 | `python manage.py sync_steps` | Apply changes from `onboarding/definitions.py` to all properties. |
 | `python manage.py seed_demo --reset` | Delete all properties and reload the demo data. |
+| `python manage.py clear_data --yes` | Delete all properties, buildings, vendors, emails and agent runs (keeps logins, master list, stores). Run without `--yes` to see counts first. |
 
 ## Where things live
 ```

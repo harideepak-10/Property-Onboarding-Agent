@@ -60,7 +60,7 @@ export default function Purchasing() {
           </section>
           <section className="card">
             <div className="card-h"><h2>By store</h2></div>
-            <div className="card-b">{d.by_store.map(s => <div key={s.store} className="sum-row"><span className="muted">{s.store}</span><span className="num sm">{money(s.planned)}{s.open ? <span className="muted"> · {s.open} open</span> : ''}</span></div>)}</div>
+            <div className="card-b">{!d.by_store.length && <span className="muted sm">No store carts yet.</span>}{d.by_store.map(s => <div key={s.store} className="sum-row"><span className="muted">{s.store}</span><span className="num sm">{money(s.planned)}{s.open ? <span className="muted"> · {s.open} open</span> : ''}</span></div>)}</div>
           </section>
         </div>
       </div>

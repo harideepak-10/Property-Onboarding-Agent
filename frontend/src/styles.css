@@ -948,3 +948,9 @@ table.kv td:first-child{color:var(--muted);width:28%}
 .side .logo div.logo-mark{display:grid}
 @media (max-width:1024px){.search{display:flex}}
 @media (max-width:640px){.search{display:grid;place-items:center}}
+
+/* empty state with a call to action (fresh install, no properties yet) */
+.empty-start{display:grid;justify-items:center;gap:10px;padding:48px 24px;text-align:center}
+.empty-start .es-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft, #e8f3ef);color:var(--accent)}
+.empty-start h3{margin:6px 0 0;font-size:18px;font-weight:600;color:var(--ink)}
+.empty-start p{margin:0 0 8px;max-width:420px;line-height:1.5}

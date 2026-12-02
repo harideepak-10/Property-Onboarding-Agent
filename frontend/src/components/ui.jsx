@@ -137,6 +137,19 @@ export function Spark({ points, color = 'var(--accent)' }) {
     <path d={`${line} L${w},${h} L0,${h} Z`} fill={`url(#${id})`} /><path d={line} fill="none" stroke={color} strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
   </svg>
 }
+export const openNewProperty = () => window.dispatchEvent(new Event('open-new-property'))
+
+export function EmptyStart({ title, text }) {
+  return (
+    <div className="card empty-start">
+      <div className="es-icon"><Icon name="home" /></div>
+      <h3>{title}</h3>
+      <p className="muted">{text}</p>
+      <button className="btn primary" type="button" onClick={openNewProperty}><Icon name="plus" small />New property</button>
+    </div>
+  )
+}
+
 export function ErrorBox({ error }) { return error ? <div className="error">{String(error.message || error)}</div> : null }
 
 export function Kpi({ tone, icon, label, value, detail, spark }) {

@@ -1,6 +1,7 @@
 from datetime import timedelta
 from functools import wraps
 
+from django.contrib.auth.models import update_last_login
 from django.contrib.auth import authenticate
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.shortcuts import get_object_or_404
@@ -45,6 +46,7 @@ def login(request):
     if not user:
         return Response({"detail": "Wrong username or password."}, status=400)
     token, _ = Token.objects.get_or_create(user=user)
+    update_last_login(None, user)  # token logins skip Django's signal, so the Users page showed "Never"
     return Response({"token": token.key, "user": _me(user)})
 
 

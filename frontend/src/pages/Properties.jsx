@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
-import { ErrorBox, Icon, Loading, Pill, STATE, PhotoPlaceholder } from '../components/ui'
+import { EmptyStart, ErrorBox, Icon, Loading, Pill, STATE, PhotoPlaceholder } from '../components/ui'
 
 const STATES = [['blocked', 'Blocked'], ['waiting', 'Waiting'], ['on_track', 'On track'], ['live', 'Live']]
 const ORDER = { blocked: 0, waiting: 1, on_track: 2, live: 3 }
@@ -75,7 +75,8 @@ export default function Properties() {
               </div>
             </article>
           ))}
-          {!shown.length && <div className="card empty">No properties match these filters.</div>}
+          {!shown.length && (list.length ? <div className="card empty">No properties match these filters.</div>
+            : <EmptyStart title="No properties yet" text="Add the first unit from its signed agreement. Its 12-step checklist is created automatically." />)}
         </div>
       </div>
     </>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, money } from '../api'
-import { ErrorBox, Icon, Loading, useCan, useToast } from '../components/ui'
+import { EmptyStart, ErrorBox, Icon, Loading, useCan, useToast } from '../components/ui'
 import PurchaseTable from '../components/PurchaseTable'
 
 const CATEGORY = { furniture: 'Furniture (step 5)', kitchen: 'Kitchen', bath: 'Bath', bedroom: 'Bedroom', living: 'Living', electronics: 'Electronics and fixtures', cleaning: 'Cleaning' }
@@ -39,7 +39,10 @@ export default function Procurement() {
   }
 
   if (!props) return err ? <ErrorBox error={err} /> : <Loading />
-  if (!props.length) return <div className="card empty">Add a property first.</div>
+  if (!props.length) return <>
+    <div className="page-head"><div><h1>Procurement</h1><p>Master list × unit size → checked carts and one order document per property.</p></div></div>
+    <EmptyStart title="Nothing to buy yet" text="Kits are built per property from the master list. Add a property to build its first kit." />
+  </>
 
   return (
     <>

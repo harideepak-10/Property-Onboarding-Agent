@@ -14,8 +14,14 @@ class Command(BaseCommand):
         parser.add_argument("path", nargs="?", default=str(SAMPLE))
         parser.add_argument("--deactivate-missing", action="store_true",
                             help="Deactivate items that are not in this file.")
+        parser.add_argument("--if-empty", action="store_true",
+                            help="Only import when the master list has no items (used on start).")
 
     def handle(self, path, deactivate_missing, **opts):
+        if opts.get("if_empty"):
+            from procurement.models import MasterItem
+            if MasterItem.objects.exists():
+                return
         with open(path, newline="", encoding="utf-8-sig") as f:
             result = import_csv(f, deactivate_missing=deactivate_missing)
         if result["errors"]:

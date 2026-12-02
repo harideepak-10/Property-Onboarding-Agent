@@ -31,7 +31,7 @@ export default function Schedule() {
           {!visits.length && <div className="card-b muted">Nothing scheduled.</div>}
         </section>
         <div className="sticky"><section className="card"><div className="card-h"><h2>Book a visit</h2></div>
-          <BookVisitForm properties={props} onBooked={load} /></section></div>
+          {props.length ? <BookVisitForm properties={props} onBooked={load} /> : <div className="card-b muted sm">Add a property first; visits are booked for a property.</div>}</section></div>
       </div>
     </>
   )
